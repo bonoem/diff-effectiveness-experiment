@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment Admin &amp; CSV Export</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">Experiment Admin Dashboard</div>
+      <a class="btn btn-secondary" href="/">Back to Study</a>
+    </header>
+
+    {% if not authorized %}
+    <section class="card" style="max-width: 440px; margin: 40px auto;">
+      <h1>Admin Sign-In</h1>
+      <p style="color: var(--muted);">Enter the admin key (configured via <code>ADMIN_KEY</code>).</p>
+      <form method="post" action="/admin">
+        <div class="field">
+          <label for="key">Admin Key</label>
+          <input type="password" id="key" name="key" required autofocus />
+        </div>
+        {% if error %}
+        <div class="error-msg">{{ error }}</div>
+        {% endif %}
+        <div class="actions-end">
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </section>
+    {% else %}
+    <section class="card">
+      <h1>Collection Progress</h1>
+      <p style="color: var(--muted);">
+        Target: at least 20 participants overall (ideally 10+ completed per cohort).
+      </p>
+
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-val">{{ totals.completed_real or 0 }}</div>
+          <div class="stat-lbl">Completed (Non-Pilot)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">{{ totals.completed_code or 0 }}</div>
+          <div class="stat-lbl">Completed Code Track</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">{{ totals.completed_text or 0 }}</div>
+          <div class="stat-lbl">Completed Text Track</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">{{ totals.total_started or 0 }}</div>
+          <div class="stat-lbl">Total Sessions Started</div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;">
+        <a class="btn btn-primary" href="/api/export/trials.csv">Download Trials CSV (Clean)</a>
+        <a class="btn btn-secondary" href="/api/export/participants.csv">Download Participants CSV (Clean)</a>
+        <a class="btn btn-secondary" href="/api/export/trials.csv?include_incomplete=1&include_pilot=1">Download All Raw CSV</a>
+      </div>
+
+      <h2>Track &amp; Counterbalance Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>Form</th>
+            <th>Pilot?</th>
+            <th>Started</th>
+            <th>Completed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in summary %}
+          <tr>
+            <td>{{ row.track }}</td>
+            <td>{{ row.form_id }}</td>
+            <td>{{ "Yes" if row.is_pilot else "No" }}</td>
+            <td>{{ row.started }}</td>
+            <td>{{ row.completed }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" style="color: var(--muted);">No participants yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <h2 style="margin-top: 28px;">Recent Sessions (up to 50)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Track</th>
+            <th>Form</th>
+            <th>Pilot</th>
+            <th>Trials</th>
+            <th>Accuracy</th>
+            <th>Mean RT</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in recent %}
+          <tr>
+            <td><code>{{ p.participant_id }}</code></td>
+            <td>{{ p.track }}</td>
+            <td>{{ p.form_id }}</td>
+            <td>{{ "Pilot" if p.is_pilot else "-" }}</td>
+            <td>{{ p.trials_done }} / 16</td>
+            <td>{{ (p.accuracy_pct ~ "%") if p.accuracy_pct is not none else "-" }}</td>
+            <td>{{ (p.mean_rt_s ~ " s") if p.mean_rt_s is not none else "-" }}</td>
+            <td>{{ "Completed" if p.completed_at else "In progress" }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="8" style="color: var(--muted);">No sessions recorded yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </div>
+</body>
+</html>

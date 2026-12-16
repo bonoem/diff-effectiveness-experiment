@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: diff-effectiveness-experiment
+    runtime: python
+    buildCommand: pip install Flask gunicorn
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 app:app
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_KEY
+        value: ee2026-admin
+      - key: EXPERIMENT_DB_PATH
+        value: /var/data/experiment.db
+    disk:
+      name: experiment-data
+      mountPath: /var/data
+      sizeGB: 1

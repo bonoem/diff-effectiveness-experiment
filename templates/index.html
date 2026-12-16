@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Change Review Study</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand" id="ui-brand">Change Review Study &middot; USI</div>
+      <div class="topbar-right">
+        <div id="lang-switch" class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+        </div>
+        <span id="pilot-badge" class="pill pill-pilot hidden">Pilot</span>
+        <span id="track-badge" class="pill hidden"></span>
+      </div>
+    </header>
+
+    <!-- STEP 1: WELCOME -->
+    <section id="screen-welcome" class="card">
+      <h1 id="ui-w-title">Check Short Changes (~4 min)</h1>
+      <p class="subtitle" id="ui-w-sub">
+        We are studying how clearly different layouts show edits to short everyday rules or simple code.
+        <strong>No programming knowledge is needed.</strong>
+      </p>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-title" id="ui-s1-t">Quick profile</div>
+          <p class="step-desc" id="ui-s1-d">A few short questions to match you with everyday rules or code (~30 sec).</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-title" id="ui-s2-t">1 warm-up example</div>
+          <p class="step-desc" id="ui-s2-d">See how the change views work before the study begins.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-title" id="ui-s3-t">16 short checks</div>
+          <p class="step-desc" id="ui-s3-d">Compare a request with an edit and answer <strong>Yes</strong> or <strong>No</strong>.</p>
+        </div>
+      </div>
+
+      <label class="consent-row">
+        <input type="checkbox" id="consent-checkbox" />
+        <span id="ui-consent">
+          I agree to participate voluntarily. My answers and response times are recorded anonymously for a
+          university course study.
+        </span>
+      </label>
+
+      <div class="actions-end">
+        <button id="btn-to-intake" class="btn btn-primary" disabled>Start</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: BACKGROUND & TRACK FORM -->
+    <section id="screen-intake" class="card hidden">
+      <h1 id="ui-i-title">Quick Background</h1>
+      <p class="subtitle" id="ui-i-sub">All answers are anonymous.</p>
+
+      <form id="intake-form" class="form-grid">
+        <div class="field field-full">
+          <label id="ui-lbl-track">Which version would you like to review?</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="can_read_code" value="no" required />
+              <span id="ui-opt-text">
+                <strong>Everyday rules (recommended if unsure)</strong><br />
+                <span style="font-size: 0.84rem; color: var(--muted);">Short plain-language rules like ticket prices or store policies.</span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="can_read_code" value="yes" required />
+              <span id="ui-opt-code">
+                <strong>Simple Python code</strong><br />
+                <span style="font-size: 0.84rem; color: var(--muted);">Short 5-line snippets (variables and <code>if</code> checks).</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="age_group" id="ui-lbl-age">Age group</label>
+          <select id="age_group" required></select>
+        </div>
+
+        <div class="field">
+          <label for="gender" id="ui-lbl-gender">Gender</label>
+          <select id="gender" required></select>
+        </div>
+
+        <div class="field">
+          <label for="background_field" id="ui-lbl-field">Main field of study / work</label>
+          <select id="background_field" required></select>
+        </div>
+
+        <div class="field">
+          <label for="programming_experience" id="ui-lbl-prog">Programming experience</label>
+          <select id="programming_experience" required></select>
+        </div>
+
+        <div class="field field-full">
+          <label for="diff_familiarity" id="ui-lbl-diff">How often do you use change-comparison views (e.g., Word Track Changes, Google Docs suggestions, GitHub diffs)?</label>
+          <select id="diff_familiarity" required></select>
+        </div>
+
+        <div id="intake-error" class="error-msg field-full hidden"></div>
+
+        <div class="actions-end field-full">
+          <button type="button" id="btn-back-welcome" class="btn btn-secondary">Back</button>
+          <button type="submit" id="btn-submit-intake" class="btn btn-primary">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3: WARM-UP EXAMPLE (NEUTRAL, NO RIGHT/WRONG FEEDBACK) -->
+    <section id="screen-practice" class="card hidden">
+      <div class="progress-meta">
+        <span id="ui-p-label">Warm-up Example</span>
+        <span id="ui-p-unscored">Unscored</span>
+      </div>
+
+      <div class="request-banner">
+        <span class="request-tag" id="ui-req-tag-p">Requested Change</span>
+        <span id="practice-request" class="request-text"></span>
+      </div>
+
+      <div id="practice-diff-container"></div>
+
+      <div class="question-panel">
+        <div class="question-prompt" id="ui-q-p">
+          Does this modification implement the request without introducing any unintended changes?
+        </div>
+        <div class="answer-buttons">
+          <button type="button" class="btn btn-answer" data-practice-ans="yes">
+            <span class="ans-main" id="ui-yes-p">Yes</span>
+            <span class="ans-sub" id="ui-yes-sub-p">Only the requested change</span>
+          </button>
+          <button type="button" class="btn btn-answer" data-practice-ans="no">
+            <span class="ans-main" id="ui-no-p">No</span>
+            <span class="ans-sub" id="ui-no-sub-p">Something else changed or is wrong</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="practice-feedback" class="note-box hidden"></div>
+
+      <div id="practice-next-wrap" class="actions-end hidden">
+        <button id="btn-start-experiment" class="btn btn-primary">Begin 16 Tasks &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: MEASURED TASK -->
+    <section id="screen-task" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="task-progress-text">1 / 16</span>
+        </div>
+        <div class="progress-track">
+          <div id="task-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="request-banner">
+        <span class="request-tag" id="ui-req-tag-t">Requested Change</span>
+        <span id="task-request" class="request-text"></span>
+      </div>
+
+      <div id="task-diff-container"></div>
+
+      <div class="question-panel">
+        <div class="question-prompt" id="ui-q-t">
+          Does this modification implement the request without introducing any unintended changes?
+        </div>
+        <div class="answer-buttons">
+          <button type="button" id="btn-ans-yes" class="btn btn-answer">
+            <span class="ans-main" id="ui-yes-t">Yes</span>
+            <span class="ans-sub" id="ui-yes-sub-t">Only the requested change</span>
+          </button>
+          <button type="button" id="btn-ans-no" class="btn btn-answer">
+            <span class="ans-main" id="ui-no-t">No</span>
+            <span class="ans-sub" id="ui-no-sub-t">Something else changed or is wrong</span>
+          </button>
+        </div>
+        <div class="kbd-hint" id="ui-kbd-hint">Tip: You can press <strong>Y</strong> or <strong>N</strong> on a keyboard.</div>
+      </div>
+
+      <div id="task-error" class="error-msg hidden"></div>
+    </section>
+
+    <!-- STEP 5: COMPLETION -->
+    <section id="screen-done" class="card hidden">
+      <div class="done-box">
+        <div class="done-icon">&#10003;</div>
+        <h1 id="ui-done-title">Thank you!</h1>
+        <p class="subtitle" id="ui-done-sub" style="margin-bottom: 20px;">
+          All 16 responses have been saved anonymously. Thank you for helping with this study!
+        </p>
+
+        <div style="display: flex; justify-content: center; margin-top: 8px;">
+          <button type="button" id="btn-next-participant" class="btn btn-primary">Start Next Participant</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
