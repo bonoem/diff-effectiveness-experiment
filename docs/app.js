@@ -2,10 +2,14 @@
   const CFG = window.EXPERIMENT_CONFIG || {};
   const DATA = window.EXPERIMENT_DATA;
   const STORAGE_KEY = "diff_exp_sessions_v1";
+  const ACTIVE_KEY = "diff_exp_active_session_v1";
 
   const params = new URLSearchParams(window.location.search);
   const isPilot = params.get("pilot") === "1";
   const isAdmin = params.get("admin") === "1";
+  if (params.get("reset") === "1") {
+    localStorage.removeItem(ACTIVE_KEY);
+  }
   const trackParam = params.get("track");
   const langParam = params.get("lang");
 
@@ -493,6 +497,66 @@
     }
   }
 
+  function saveActiveProgress(phase) {
+    if (!state.participant) return;
+    try {
+      localStorage.setItem(
+        ACTIVE_KEY,
+        JSON.stringify({
+          phase,
+          lang: state.lang,
+          participant: state.participant,
+          tasks: state.tasks,
+          recordedTrials: state.recordedTrials,
+          currentIndex: state.currentIndex,
+          savedAt: new Date().toISOString(),
+        })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function clearActiveProgress() {
+    localStorage.removeItem(ACTIVE_KEY);
+  }
+
+  function restoreActiveProgress() {
+    try {
+      const raw = localStorage.getItem(ACTIVE_KEY);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!saved || !saved.participant || !Array.isArray(saved.tasks)) return false;
+      if (saved.currentIndex >= saved.tasks.length) {
+        clearActiveProgress();
+        return false;
+      }
+
+      state.lang = saved.lang === "it" ? "it" : "en";
+      state.participant = saved.participant;
+      state.tasks = saved.tasks;
+      state.recordedTrials = Array.isArray(saved.recordedTrials) ? saved.recordedTrials : [];
+      state.currentIndex = Number(saved.currentIndex) || 0;
+
+      applyLanguage();
+      const L = t();
+      const trackBadge = document.getElementById("track-badge");
+      trackBadge.textContent = state.participant.track === "code" ? L.trackCode : L.trackText;
+      trackBadge.classList.remove("hidden");
+
+      if (saved.phase === "task") {
+        showCurrentTask();
+      } else {
+        loadPractice();
+        showScreen("practice");
+      }
+      return true;
+    } catch {
+      clearActiveProgress();
+      return false;
+    }
+  }
+
   function updateAdminBar() {
     if (!isAdmin) return;
     const bar = document.getElementById("admin-export-bar");
@@ -540,6 +604,7 @@
   }
   applyLanguage();
   applyTrackPreset();
+  restoreActiveProgress();
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -602,6 +667,7 @@
     trackBadge.textContent = track === "code" ? L.trackCode : L.trackText;
     trackBadge.classList.remove("hidden");
 
+    saveActiveProgress("practice");
     loadPractice();
     showScreen("practice");
   });
@@ -653,6 +719,7 @@
   });
 
   document.getElementById("btn-start-experiment").addEventListener("click", () => {
+    saveActiveProgress("task");
     showCurrentTask();
   });
 
@@ -723,6 +790,7 @@
     });
 
     state.currentIndex += 1;
+    saveActiveProgress("task");
     if (state.currentIndex >= state.tasks.length) {
       await finishExperiment();
     } else {
@@ -748,6 +816,7 @@
   });
 
   async function finishExperiment() {
+    clearActiveProgress();
     // 1. Always save locally in browser storage
     const sessions = getSavedSessions();
     sessions.push({
@@ -808,6 +877,7 @@
   }
 
   document.getElementById("btn-next-participant").addEventListener("click", () => {
+    clearActiveProgress();
     state.participant = null;
     state.tasks = [];
     state.recordedTrials = [];
