@@ -1,4 +1,4 @@
-"""Build a clean, template-aligned PDF report directly from the verified data & plots."""
+"""Build a concise, jargon-free, template-aligned PDF report from the verified data & plots."""
 
 from __future__ import annotations
 
@@ -20,7 +20,6 @@ def main() -> None:
     fig1 = img_data_uri(OUT_DIR / "fig1_accuracy_boxplot.png")
     fig2 = img_data_uri(OUT_DIR / "fig2_rt_boxplot.png")
     fig3 = img_data_uri(OUT_DIR / "fig3_speed_accuracy_tradeoff.png")
-    fig4 = img_data_uri(OUT_DIR / "fig4_paired_differences.png")
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -43,11 +42,11 @@ def main() -> None:
   .doc-header {{
     border-bottom: 2px solid #1e293b;
     padding-bottom: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }}
   .doc-title {{
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 19pt;
+    font-size: 18.5pt;
     font-weight: 700;
     color: #0f172a;
     margin: 0 0 4px 0;
@@ -55,7 +54,7 @@ def main() -> None:
   }}
   .doc-subtitle {{
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 10.5pt;
+    font-size: 10.2pt;
     color: #475569;
     margin: 0;
   }}
@@ -63,23 +62,23 @@ def main() -> None:
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 10pt;
     color: #1e293b;
-    margin: 6px 0 0 0;
+    margin: 5px 0 0 0;
     font-weight: 600;
   }}
-  h1, h2, h3 {{
+  h1, h2 {{
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     color: #0f172a;
     page-break-after: avoid;
   }}
   h1 {{
-    font-size: 13.5pt;
+    font-size: 13pt;
     border-bottom: 1px solid #cbd5e1;
     padding-bottom: 3px;
-    margin: 18px 0 8px 0;
+    margin: 16px 0 8px 0;
   }}
   h2 {{
-    font-size: 11.2pt;
-    margin: 13px 0 6px 0;
+    font-size: 11pt;
+    margin: 12px 0 6px 0;
   }}
   p {{
     margin: 0 0 8px 0;
@@ -109,13 +108,13 @@ def main() -> None:
     border: none;
     margin: 0 0 4px 0;
     padding: 0;
-    font-size: 11.5pt;
+    font-size: 11.2pt;
   }}
   .hyp-box {{
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
-    padding: 10px 14px;
+    padding: 9px 14px;
     margin: 10px 0;
     page-break-inside: avoid;
   }}
@@ -168,12 +167,6 @@ def main() -> None:
     margin: 10px 0 14px 0;
     page-break-inside: avoid;
   }}
-  .fig-grid {{
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin: 8px 0 12px 0;
-  }}
   .fig-card {{
     border: 1px solid #e2e8f0;
     border-radius: 6px;
@@ -181,10 +174,10 @@ def main() -> None:
     background: #fff;
     page-break-inside: avoid;
     text-align: center;
+    margin-bottom: 11px;
   }}
   .fig-card img {{
     width: 100%;
-    max-width: 100%;
     height: auto;
     display: block;
     margin: 0 auto;
@@ -211,46 +204,43 @@ def main() -> None:
   <section class="abstract-box">
     <h1>Abstract</h1>
     <p style="margin-bottom: 0;">
-      Software developers and non-technical reviewers frequently inspect proposed modifications using either a
-      <strong>unified diff</strong> (interleaved <code>-</code>/<code>+</code> lines in one column) or a
-      <strong>side-by-side diff</strong> (Before and After in adjacent columns). We conducted a counterbalanced,
-      within-subject controlled experiment across two tracks&mdash;<strong>Code</strong> (short Python snippets) and
-      <strong>Text</strong> (everyday rules)&mdash;to evaluate whether diff layout affects review accuracy and speed.
-      Nine participants (<em>n</em> = 3 Code, <em>n</em> = 6 Text; 144 trials) each judged 16 paired 10-line scenarios
-      (8 unified, 8 side-by-side). Overall accuracy was high in both layouts (unified: mean 94.44%, median 100.00%;
-      side-by-side: mean 97.22%, median 100.00%), while correct-trial median response time was slightly faster in
-      unified (2.57 s) than side-by-side (3.05 s). Neither difference was statistically significant (Wilcoxon
-      <em>p</em> = 0.50 for accuracy; paired <em>t</em>-test <em>p</em> = 0.25, Wilcoxon <em>p</em> = 0.20 for speed).
-      With <em>N</em> = 9, the study lacks statistical power to reject either null hypothesis.
+      When reviewing edits to code or written rules, tools typically show changes either as a <strong>unified diff</strong>
+      (removed and added lines stacked in one column) or a <strong>side-by-side diff</strong> (original and modified
+      versions in two columns). We ran a within-subject controlled experiment with 9 participants (3 in a Code track
+      and 6 in a non-programmer Text track; 144 tasks total) to test whether layout affects how accurately and quickly
+      people spot unintended edits. Each participant reviewed 16 short scenarios (8 unified, 8 side-by-side). Accuracy
+      was high in both layouts (unified: mean 94.44%, median 100%; side-by-side: mean 97.22%, median 100%), while median
+      response times on correct answers were slightly faster in unified (mean 2.57 s) than side-by-side (mean 3.05 s).
+      Neither difference was statistically significant (Wilcoxon <em>p</em> = 0.50 for accuracy; paired <em>t</em>-test
+      <em>p</em> = 0.25 for time). With 9 participants, we found no reliable difference between the two layouts.
     </p>
   </section>
 
   <h1>1. Introduction</h1>
   <p>
-    Inspecting proposed changes to source code or structured rules is a routine verification task. Tools such as
-    GitHub display identical edits either as a <strong>unified diff</strong>, where removed (<code>-</code>) and added
-    (<code>+</code>) lines are stacked in a single column, or as a <strong>side-by-side diff</strong>, where the
-    original and modified versions appear in adjacent <em>Before</em> and <em>After</em> columns.
+    Reviewing proposed edits is an everyday task in software development (for example, checking a pull request) as well
+    as in non-technical work (such as verifying updates to pricing policies or rules). Tools like GitHub can display the
+    exact same change in two common ways: a <strong>unified diff</strong>, where removed (<code>-</code>) and added
+    (<code>+</code>) lines appear in a single column, or a <strong>side-by-side diff</strong>, where the original
+    (<em>Before</em>) and modified (<em>After</em>) versions sit next to each other.
   </p>
   <p>
-    Because the two visualizations present identical information in different spatial arrangements, they may affect
-    how accurately and quickly reviewers detect unintended modifications. Unified diffs keep old and new lines vertically
-    close, reducing horizontal eye movement, whereas side-by-side diffs preserve the unbroken structure of both versions
-    at the cost of scanning across two columns.
+    Even though both views contain the exact same information, their layout may change how easily a reviewer spots an
+    unwanted modification. Unified diffs keep old and new lines right next to each other vertically, whereas side-by-side
+    diffs separate the original and updated text cleanly into two columns.
   </p>
   <p>
-    To investigate whether visualization layout affects review effectiveness across both technical and non-technical
-    populations, we designed and ran a within-subject controlled experiment supporting two matched tracks
-    (<strong>Code</strong> and <strong>Text</strong>). Each participant reviewed 16 short 10-line scenarios&mdash;8 in
-    unified layout and 8 in side-by-side layout&mdash;and judged whether each edit implemented a natural-language change
-    request without introducing unintended modifications.
+    To compare these two visualizations across both programmers and non-programmers, we built an online controlled
+    experiment with two matched tracks (Code and Text). Each participant reviewed 16 short modifications&mdash;8 in
+    unified layout and 8 in side-by-side layout&mdash;and decided whether each change fulfilled a written request without
+    introducing unintended edits.
   </p>
 
   <div class="hyp-box">
-    <strong>Hypotheses (formulated prior to data collection):</strong>
+    <strong>Hypotheses (defined before collecting data):</strong>
     <ul style="margin-bottom: 0;">
-      <li><strong>H<sub>1,acc</sub> (Accuracy):</strong> Diff visualization (<code>unified</code> vs. <code>side_by_side</code>) affects review accuracy (percentage of correctly judged tasks). <em>Null hypothesis (H<sub>0,acc</sub>):</em> Review accuracy does not differ between unified diff and side-by-side diff.</li>
-      <li><strong>H<sub>1,time</sub> (Speed):</strong> Diff visualization (<code>unified</code> vs. <code>side_by_side</code>) affects review response time (participant median time in seconds on correctly answered tasks). <em>Null hypothesis (H<sub>0,time</sub>):</em> Response time does not differ between unified diff and side-by-side diff.</li>
+      <li><strong>H<sub>1,acc</sub>:</strong> The diff visualization (unified vs. side-by-side) affects review accuracy (percentage of correct answers). <em>Null hypothesis (H<sub>0,acc</sub>):</em> Accuracy does not differ between unified and side-by-side diffs.</li>
+      <li><strong>H<sub>1,time</sub>:</strong> The diff visualization (unified vs. side-by-side) affects review speed (median response time on correct answers). <em>Null hypothesis (H<sub>0,time</sub>):</em> Response time does not differ between unified and side-by-side diffs.</li>
     </ul>
   </div>
 
@@ -259,33 +249,32 @@ def main() -> None:
   <h2>2.1 Variables</h2>
   <table>
     <thead><tr><th style="width: 38%;">Independent variable</th><th>Levels</th></tr></thead>
-    <tbody><tr><td>Diff visualization (<code>diff_layout</code>)</td><td><code>unified</code>, <code>side_by_side</code></td></tr></tbody>
+    <tbody><tr><td>Diff visualization (<code>diff_layout</code>)</td><td>Unified diff, Side-by-side diff</td></tr></tbody>
   </table>
 
   <table>
     <thead><tr><th style="width: 38%;">Dependent variable</th><th>Measurement Scale</th></tr></thead>
     <tbody>
-      <tr><td>Review accuracy (<code>accuracy_pct</code> per participant &times; layout; <code>is_correct</code> per trial)</td><td>Ratio (0%&ndash;100% participant summary) / Dichotomous (0/1 per trial)</td></tr>
-      <tr><td>Response time (<code>response_time_ms</code>, participant median on correct trials)</td><td>Ratio (milliseconds / seconds)</td></tr>
+      <tr><td>Review accuracy</td><td>Ratio (0%&ndash;100% per participant per layout; Yes/No correctness on each task)</td></tr>
+      <tr><td>Response time</td><td>Ratio (seconds per task, summarized as each participant&rsquo;s median on correct tasks)</td></tr>
     </tbody>
   </table>
 
   <table>
     <thead><tr><th style="width: 38%;">Control variable</th><th>Fixed Value</th></tr></thead>
     <tbody>
-      <tr><td>Scenario length &amp; structure</td><td>10 lines per measured scenario (8 Code / 6 Text in warm-up), matched 1-to-1 across tracks</td></tr>
-      <tr><td>Tasks per layout</td><td>8 per layout (4 clean <code>yes</code>, 4 with unintended change <code>no</code>)</td></tr>
-      <tr><td>Question wording</td><td><em>&ldquo;Does this modification implement the request without introducing any unintended changes?&rdquo;</em></td></tr>
-      <tr><td>Feedback during measured tasks</td><td>Disabled (neutral walkthrough shown only on the 1 unscored warm-up)</td></tr>
-      <tr><td>Timing boundaries</td><td><code>performance.now()</code> from task render (<code>requestAnimationFrame</code>) to answer click/keypress</td></tr>
+      <tr><td>Scenario length &amp; difficulty</td><td>10 lines per task (matching Code and Text versions)</td></tr>
+      <tr><td>Balance of tasks per layout</td><td>8 tasks per layout (4 with only the requested change, 4 with an unintended change)</td></tr>
+      <tr><td>Review question</td><td><em>&ldquo;Does this modification implement the request without introducing any unintended changes?&rdquo;</em></td></tr>
+      <tr><td>Feedback during measured tasks</td><td>None (shown only on the 1 practice example)</td></tr>
     </tbody>
   </table>
 
   <table>
-    <thead><tr><th style="width: 38%;">Blocking / Grouping variable</th><th>Levels</th></tr></thead>
+    <thead><tr><th style="width: 38%;">Blocking variable</th><th>Levels</th></tr></thead>
     <tbody>
-      <tr><td>Participant track (<code>track</code>)</td><td><code>code</code> (comfortable reading simple Python), <code>text</code> (everyday rules)</td></tr>
-      <tr><td>Counterbalancing form (<code>form_id</code>)</td><td><code>AB</code> (Half A unified / Half B side-by-side), <code>BA</code> (Half A side-by-side / Half B unified)</td></tr>
+      <tr><td>Participant track</td><td>Code (comfortable reading simple Python), Text (everyday rules)</td></tr>
+      <tr><td>Scenario-to-layout assignment</td><td>Form AB (tasks 1&ndash;8 unified, 9&ndash;16 side-by-side) vs. Form BA (reversed)</td></tr>
     </tbody>
   </table>
 
@@ -299,7 +288,7 @@ def main() -> None:
     </div>
     <div class="check-card">
       <strong>Number of Factors</strong>
-      &#9745; <strong>Single-Factor Design</strong> (<code>diff_layout</code>; blocked by <code>track</code>)<br/>
+      &#9745; <strong>Single-Factor Design</strong><br/>
       &#9744; Multi-Factor Design
     </div>
     <div class="check-card">
@@ -309,74 +298,71 @@ def main() -> None:
     </div>
   </div>
   <p>
-    Every participant completed 16 measured tasks: 8 in <code>unified</code> and 8 in <code>side_by_side</code>. To avoid
-    scenario-difficulty confounding, the 16 scenarios were partitioned into two balanced halves (Half A: <code>S01&ndash;S08</code>,
-    4 clean + 4 faulty; Half B: <code>S09&ndash;S16</code>, 4 clean + 4 faulty) and counterbalanced across two crossover
-    forms (<strong>AB</strong> vs. <strong>BA</strong>). Within each participant, the 16 tasks were presented in an
-    independently randomized order so both layouts were interleaved, mitigating learning and fatigue effects.
+    This is a single-factor within-subject experiment: every participant tested both treatments (8 unified tasks and 8
+    side-by-side tasks), while participant track (Code vs. Text) served as a blocking variable to separate the two
+    populations. To make sure scenario difficulty did not favor one layout, the 16 scenarios were split into two
+    balanced sets of 8 (Half A and Half B, each with 4 correct edits and 4 edits with an unintended change) and
+    counterbalanced across two groups (Form AB and Form BA). The 16 tasks were then shuffled into a random order for
+    each participant so fatigue or practice would not bias either layout.
   </p>
 
   <div class="diagram-wrap">
-    <svg width="620" height="106" viewBox="0 0 620 106" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
-      <rect x="6" y="33" width="112" height="40" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
-      <text x="62" y="51" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Participant</text>
-      <text x="62" y="65" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#475569">(Code / Text track)</text>
+    <svg width="610" height="104" viewBox="0 0 610 104" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+      <rect x="6" y="32" width="114" height="40" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
+      <text x="63" y="50" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Participant</text>
+      <text x="63" y="64" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#475569">(Code or Text track)</text>
 
-      <line x1="118" y1="53" x2="162" y2="27" stroke="#475569" stroke-width="1.3"/>
-      <line x1="118" y1="53" x2="162" y2="79" stroke="#475569" stroke-width="1.3"/>
+      <line x1="120" y1="52" x2="164" y2="27" stroke="#475569" stroke-width="1.3"/>
+      <line x1="120" y1="52" x2="164" y2="77" stroke="#475569" stroke-width="1.3"/>
 
-      <rect x="162" y="8" width="262" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
-      <text x="293" y="25" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Form AB (~50% within each track)</text>
-      <text x="293" y="38" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#1e40af">Half A: Unified (8) + Half B: Side-by-side (8)</text>
+      <rect x="164" y="8" width="256" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="292" y="25" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Form AB (half of participants)</text>
+      <text x="292" y="38" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#1e40af">Half A: Unified (8) + Half B: Side-by-side (8)</text>
 
-      <rect x="162" y="60" width="262" height="38" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
-      <text x="293" y="77" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">Form BA (~50% within each track)</text>
-      <text x="293" y="90" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#334155">Half A: Side-by-side (8) + Half B: Unified (8)</text>
+      <rect x="164" y="58" width="256" height="38" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+      <text x="292" y="75" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">Form BA (other half)</text>
+      <text x="292" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#334155">Half A: Side-by-side (8) + Half B: Unified (8)</text>
 
-      <line x1="424" y1="27" x2="464" y2="53" stroke="#475569" stroke-width="1.3"/>
-      <line x1="424" y1="79" x2="464" y2="53" stroke="#475569" stroke-width="1.3"/>
+      <line x1="420" y1="27" x2="458" y2="52" stroke="#475569" stroke-width="1.3"/>
+      <line x1="420" y1="77" x2="458" y2="52" stroke="#475569" stroke-width="1.3"/>
 
-      <rect x="464" y="30" width="150" height="46" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.3"/>
-      <text x="539" y="50" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#14532d">Randomized Order</text>
-      <text x="539" y="64" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#166534">16 tasks &rarr; Acc. &amp; RT</text>
+      <rect x="458" y="29" width="146" height="46" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.3"/>
+      <text x="531" y="49" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#14532d">Random Task Order</text>
+      <text x="531" y="63" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#166534">16 tasks &rarr; Accuracy &amp; Time</text>
     </svg>
   </div>
 
   <h2>2.3 Participants</h2>
   <p>
-    We collected <strong><em>N</em> = 9 non-pilot participants</strong> who completed all 16 trials (144 trials total),
-    excluding 1 pilot session (<code>P-8A429321</code>) used to verify end-to-end logging. Prof. Gabriele Bavota
-    and Giuseppe Crupi were invited via email with the live study link.
+    In total, <strong>9 participants</strong> completed the full study (144 tasks). One earlier pilot run
+    (<code>P-8A429321</code>) was excluded because it was only used to test the system. Prof. Gabriele Bavota and
+    Giuseppe Crupi were also invited via email with the study link.
   </p>
   <ul>
-    <li><strong>Tracks &amp; counterbalancing:</strong> 3 in the <strong>Code track</strong> (<code>AB</code>: 1, <code>BA</code>: 2) and 6 in the <strong>Text track</strong> (<code>AB</code>: 3, <code>BA</code>: 3).</li>
-    <li><strong>Demographics:</strong> 6 men, 3 women; 8 aged 18&ndash;24, 1 aged 45&ndash;54; backgrounds in Business/Economics/Finance (5), Computer Science/Software Engineering (3), and Humanities/Social Sciences/Law (1).</li>
-    <li><strong>Experience:</strong> Programming experience was <code>none</code> (3), <code>&lt; 1 year</code> (2), <code>1&ndash;3 years</code> (2), and <code>&gt; 3 years</code> (2). Diff-tool familiarity was <code>never</code> (5), <code>rarely</code> (1), <code>occasionally</code> (2), and <code>regularly</code> (1). All 9 completed the session in English.</li>
-    <li><strong>Recruitment:</strong> Convenience sampling among university students and contacts via the shared web link; participants chose their track based on comfort reading simple Python code.</li>
+    <li><strong>Tracks &amp; counterbalancing:</strong> 3 participants chose the <strong>Code track</strong> (1 Form AB, 2 Form BA) and 6 chose the <strong>Text track</strong> (3 Form AB, 3 Form BA).</li>
+    <li><strong>Demographics:</strong> 6 men and 3 women; 8 aged 18&ndash;24 and 1 aged 45&ndash;54. Five were from Business/Economics/Finance, 3 from Computer Science/Software Engineering, and 1 from Humanities/Social Sciences/Law.</li>
+    <li><strong>Experience:</strong> Programming experience ranged from none (3) and &lt; 1 year (2) to 1&ndash;3 years (2) and &gt; 3 years (2). Five participants had never used diff tools before, 1 rarely, 2 occasionally, and 1 regularly. All 9 completed the study in English.</li>
+    <li><strong>Recruitment:</strong> Volunteers (university students and personal contacts) accessed the study through the shared web link and selected their track based on whether they felt comfortable reading simple Python code.</li>
   </ul>
 
   <h2>2.4 Apparatus and Materials</h2>
   <p>
-    The study ran as a bilingual (English/Italian) static HTML/CSS/JavaScript web application hosted on GitHub Pages
-    (<code>https://bonoem.github.io/diff-effectiveness-experiment/</code>; source:
-    <code>https://github.com/bonoem/diff-effectiveness-experiment</code>), posting completed 16-trial sessions to a
-    Google Sheet via Google Apps Script and persisting in-progress state in <code>localStorage</code>. Scenarios
-    comprised 1 warm-up (<code>P01</code>) and 16 10-line scenarios (<code>S01&ndash;S16</code>) across everyday domains
-    (library loans, shipping, parking, conference tickets, gym, restaurant, airline, grading, hotel, mobile, caf&eacute;,
-    warehouse, rail, cloud storage, pool, car rental). Faulty (<code>no</code>) scenarios injected one unintended change
-    (distant line edit, boundary flip <code>&gt;=</code> to <code>&gt;</code>, or altered rule), while clean (<code>yes</code>)
-    scenarios mixed 1-line and requested 2-line edits. Both layouts used identical color highlights (soft red
-    <code>#fef2f2</code> removed/before, soft green <code>#ecfdf5</code> added/after). Response time was recorded
-    client-side via <code>performance.now()</code> from painted task render to click/keypress (<code>Y</code>/<code>N</code>),
-    ignoring accidental taps &lt; 250 ms.
+    We built a custom web application hosted on GitHub Pages
+    (<code>https://bonoem.github.io/diff-effectiveness-experiment/</code>) that automatically saved anonymous
+    responses and completion times to a Google Sheet. Both layouts used matching red/green highlighting for removed
+    and added lines. Each participant saw 1 warm-up example (ticket fares) and 16 ten-line scenarios across everyday
+    topics (such as library loan limits, shipping fees, parking rates, hotel rules, and grading scales), written in both
+    simple Python and plain-English/Italian rules. Unintended changes included modified numbers on distant lines,
+    changed comparison boundaries (<code>&gt;=</code> to <code>&gt;</code>), or altered policy limits. Time was measured
+    in milliseconds from when each task appeared on screen until the participant clicked Yes or No (or pressed Y/N).
   </p>
 
   <h2>2.5 Procedure</h2>
   <p>
-    Participants opened the link, selected EN or IT, read neutral instructions, and checked informed consent. After a
-    short anonymous background form (assigning <code>code</code> or <code>text</code>), they completed 1 unscored warm-up
-    with a neutral explanation (no right/wrong label), followed immediately by 16 randomized measured tasks with no
-    correctness feedback.
+    Participants opened the link on their own device, chose English or Italian, read the neutral instructions, and
+    confirmed consent. They filled out a short anonymous background form, which assigned them to the Code or Text track,
+    and then completed 1 unscored practice example with a neutral walkthrough. Next, they answered all 16 tasks in
+    random order without feedback on correctness. Each session took roughly 3&ndash;5 minutes.
   </p>
 
   <div class="page-break"></div>
@@ -384,123 +370,126 @@ def main() -> None:
   <h1>3. Results</h1>
 
   <h2>3.1 Visual Overview</h2>
-  <div class="fig-grid">
-    <div class="fig-card">
-      <img src="{fig1}" alt="Accuracy Boxplot" />
-      <div class="fig-cap">Figure 1: Participant-level accuracy (%) overall and split by Code vs. Text track (<em>N</em> = 9).</div>
-    </div>
-    <div class="fig-card">
-      <img src="{fig2}" alt="Response Time Boxplot" />
-      <div class="fig-cap">Figure 2: Participant median response time (s) on correct trials overall and split by track.</div>
-    </div>
-    <div class="fig-card" style="max-width: 78%; margin: 0 auto;">
-      <img src="{fig3}" alt="Speed-Accuracy Tradeoff" />
-      <div class="fig-cap">Figure 3: Speed&ndash;accuracy relationship across participant condition summaries.</div>
-    </div>
-    <div class="fig-card">
-      <img src="{fig4}" alt="Paired Differences" />
-      <div class="fig-cap">Figure 4: Within-subject paired difference distributions (Side-by-side &minus; Unified).</div>
-    </div>
+  <div class="fig-card">
+    <img src="{fig1}" alt="Accuracy Boxplot" />
+    <div class="fig-cap">Figure 1: Participant accuracy (%) overall (left) and split by Code vs. Text track (right).</div>
+  </div>
+  <div class="fig-card">
+    <img src="{fig2}" alt="Response Time Boxplot" />
+    <div class="fig-cap">Figure 2: Participant median response time (s) on correct answers, overall (left) and by track (right).</div>
+  </div>
+  <div class="fig-card" style="max-width: 78%; margin: 0 auto 12px auto;">
+    <img src="{fig3}" alt="Speed-Accuracy Tradeoff" />
+    <div class="fig-cap">Figure 3: Median response time vs. accuracy for each participant and layout.</div>
   </div>
 
   <h2>3.2 Descriptive Statistics</h2>
   <p>
-    Accuracy is computed across all 144 valid trials. For response time, incorrect trials (6 / 144 = 4.2%) were excluded
-    from the primary speed metric so fast errors do not artificially improve speed; we checked for ultra-fast (&lt; 0.5 s:
-    0 trials) and unusually long (&gt; 120 s: 0 trials) outliers, and summarized each participant&rsquo;s speed per
-    layout using their <strong>median</strong> response time to reduce right-skewness.
+    Accuracy was measured across all 144 answers. For response time, we excluded the 6 incorrect answers (4.2%) so
+    that quick guesses would not count as &ldquo;fast&rdquo; performance. We also checked for accidental fast clicks
+    (&lt; 0.5 s: 0 cases) and unusually long pauses (&gt; 120 s: 0 cases). Because response times are typically skewed,
+    we took each participant&rsquo;s <strong>median</strong> time per layout before computing group summaries.
   </p>
 
   <table>
     <thead>
       <tr>
-        <th>Scope</th><th>Metric</th><th>Layout</th>
+        <th>Group</th><th>Metric</th><th>Layout</th>
         <th class="num">n</th><th class="num">Min</th><th class="num">Q1</th><th class="num">Median</th>
         <th class="num">Q3</th><th class="num">Max</th><th class="num">Mean</th><th class="num">SD</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>Overall</td><td>Accuracy (%)</td><td><code>unified</code></td><td class="num">9</td><td class="num">87.50</td><td class="num">87.50</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">94.44</td><td class="num">6.59</td></tr>
-      <tr><td>Overall</td><td>Accuracy (%)</td><td><code>side_by_side</code></td><td class="num">9</td><td class="num">87.50</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">97.22</td><td class="num">5.51</td></tr>
-      <tr><td>Overall</td><td>Median RT (s)</td><td><code>unified</code></td><td class="num">9</td><td class="num">1.55</td><td class="num">1.83</td><td class="num">2.48</td><td class="num">2.65</td><td class="num">5.36</td><td class="num">2.57</td><td class="num">1.15</td></tr>
-      <tr><td>Overall</td><td>Median RT (s)</td><td><code>side_by_side</code></td><td class="num">9</td><td class="num">2.39</td><td class="num">2.50</td><td class="num">2.69</td><td class="num">3.07</td><td class="num">5.37</td><td class="num">3.05</td><td class="num">0.97</td></tr>
-      <tr><td>Code Track</td><td>Accuracy (%)</td><td><code>unified</code></td><td class="num">3</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">0.00</td></tr>
-      <tr><td>Code Track</td><td>Accuracy (%)</td><td><code>side_by_side</code></td><td class="num">3</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">0.00</td></tr>
-      <tr><td>Code Track</td><td>Median RT (s)</td><td><code>unified</code></td><td class="num">3</td><td class="num">1.73</td><td class="num">2.10</td><td class="num">2.48</td><td class="num">2.57</td><td class="num">2.65</td><td class="num">2.29</td><td class="num">0.49</td></tr>
-      <tr><td>Code Track</td><td>Median RT (s)</td><td><code>side_by_side</code></td><td class="num">3</td><td class="num">2.44</td><td class="num">2.47</td><td class="num">2.50</td><td class="num">2.63</td><td class="num">2.76</td><td class="num">2.57</td><td class="num">0.17</td></tr>
-      <tr><td>Text Track</td><td>Accuracy (%)</td><td><code>unified</code></td><td class="num">6</td><td class="num">87.50</td><td class="num">87.50</td><td class="num">87.50</td><td class="num">96.88</td><td class="num">100.00</td><td class="num">91.67</td><td class="num">6.45</td></tr>
-      <tr><td>Text Track</td><td>Accuracy (%)</td><td><code>side_by_side</code></td><td class="num">6</td><td class="num">87.50</td><td class="num">90.62</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">95.83</td><td class="num">6.45</td></tr>
-      <tr><td>Text Track</td><td>Median RT (s)</td><td><code>unified</code></td><td class="num">6</td><td class="num">1.55</td><td class="num">1.86</td><td class="num">2.30</td><td class="num">2.85</td><td class="num">5.36</td><td class="num">2.71</td><td class="num">1.40</td></tr>
-      <tr><td>Text Track</td><td>Median RT (s)</td><td><code>side_by_side</code></td><td class="num">6</td><td class="num">2.39</td><td class="num">2.55</td><td class="num">2.88</td><td class="num">3.59</td><td class="num">5.37</td><td class="num">3.30</td><td class="num">1.13</td></tr>
+      <tr><td>Overall</td><td>Accuracy (%)</td><td>Unified</td><td class="num">9</td><td class="num">87.50</td><td class="num">87.50</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">94.44</td><td class="num">6.59</td></tr>
+      <tr><td>Overall</td><td>Accuracy (%)</td><td>Side-by-side</td><td class="num">9</td><td class="num">87.50</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">97.22</td><td class="num">5.51</td></tr>
+      <tr><td>Overall</td><td>Median RT (s)</td><td>Unified</td><td class="num">9</td><td class="num">1.55</td><td class="num">1.83</td><td class="num">2.48</td><td class="num">2.65</td><td class="num">5.36</td><td class="num">2.57</td><td class="num">1.15</td></tr>
+      <tr><td>Overall</td><td>Median RT (s)</td><td>Side-by-side</td><td class="num">9</td><td class="num">2.39</td><td class="num">2.50</td><td class="num">2.69</td><td class="num">3.07</td><td class="num">5.37</td><td class="num">3.05</td><td class="num">0.97</td></tr>
+      <tr><td>Code Track</td><td>Accuracy (%)</td><td>Unified</td><td class="num">3</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">0.00</td></tr>
+      <tr><td>Code Track</td><td>Accuracy (%)</td><td>Side-by-side</td><td class="num">3</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">0.00</td></tr>
+      <tr><td>Code Track</td><td>Median RT (s)</td><td>Unified</td><td class="num">3</td><td class="num">1.73</td><td class="num">2.10</td><td class="num">2.48</td><td class="num">2.57</td><td class="num">2.65</td><td class="num">2.29</td><td class="num">0.49</td></tr>
+      <tr><td>Code Track</td><td>Median RT (s)</td><td>Side-by-side</td><td class="num">3</td><td class="num">2.44</td><td class="num">2.47</td><td class="num">2.50</td><td class="num">2.63</td><td class="num">2.76</td><td class="num">2.57</td><td class="num">0.17</td></tr>
+      <tr><td>Text Track</td><td>Accuracy (%)</td><td>Unified</td><td class="num">6</td><td class="num">87.50</td><td class="num">87.50</td><td class="num">87.50</td><td class="num">96.88</td><td class="num">100.00</td><td class="num">91.67</td><td class="num">6.45</td></tr>
+      <tr><td>Text Track</td><td>Accuracy (%)</td><td>Side-by-side</td><td class="num">6</td><td class="num">87.50</td><td class="num">90.62</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">95.83</td><td class="num">6.45</td></tr>
+      <tr><td>Text Track</td><td>Median RT (s)</td><td>Unified</td><td class="num">6</td><td class="num">1.55</td><td class="num">1.86</td><td class="num">2.30</td><td class="num">2.85</td><td class="num">5.36</td><td class="num">2.71</td><td class="num">1.40</td></tr>
+      <tr><td>Text Track</td><td>Median RT (s)</td><td>Side-by-side</td><td class="num">6</td><td class="num">2.39</td><td class="num">2.55</td><td class="num">2.88</td><td class="num">3.59</td><td class="num">5.37</td><td class="num">3.30</td><td class="num">1.13</td></tr>
     </tbody>
   </table>
 
   <p>
-    In plain English, accuracy was high in both layouts: at least half of the participants scored 100% in both conditions,
-    and no participant scored below 87.5% (7/8 correct). In the Text track, average accuracy was slightly higher in
-    <code>side_by_side</code> (95.83%) than <code>unified</code> (91.67%), whereas all 3 Code-track participants scored
-    100% in both layouts. Conversely, typical response times were slightly faster in <code>unified</code> (overall median
-    2.48 s, mean 2.57 s) than in <code>side_by_side</code> (overall median 2.69 s, mean 3.05 s).
+    In plain English, participants were very accurate with both layouts: at least half scored 100% on both unified and
+    side-by-side diffs, and nobody scored lower than 87.5% (7 out of 8). In the Text track, average accuracy was
+    slightly higher for side-by-side (95.83%) than unified (91.67%), while all 3 Code-track participants got 100% in
+    both layouts. For speed, participants were slightly faster on average with unified diffs (median 2.48 s, mean
+    2.57 s) than with side-by-side diffs (median 2.69 s, mean 3.05 s).
   </p>
 
   <h2>3.3 Inferential Statistics</h2>
   <p>
-    We analyzed paired within-subject differences (<code>side_by_side &minus; unified</code>). Normality of paired
-    differences was tested with Shapiro&ndash;Wilk; we report both the parametric <strong>paired <em>t</em>-test</strong>
-    (with Cohen&rsquo;s <em>d<sub>z</sub></em>) and the non-parametric <strong>Wilcoxon signed-rank test</strong>
-    (suitable for small samples and tied discrete accuracy values).
+    Because the same 9 participants completed both layouts, we used paired tests comparing each person&rsquo;s
+    side-by-side score against their unified score:
   </p>
   <ul>
-    <li><strong>Accuracy (Overall, <em>n</em> = 9):</strong> Paired differences violated normality (Shapiro&ndash;Wilk <em>W</em> = 0.5358, <em>p</em> &lt; 0.0001; 7/9 participants had zero difference). Wilcoxon signed-rank found no significant difference (<em>W</em> = 0.0, <em>p</em> = 0.5000; paired <em>t</em> = 1.5119, <em>p</em> = 0.1690, <em>d<sub>z</sub></em> = 0.5040). Within-track tests were likewise non-significant (Code <em>n</em> = 3: <em>p</em> = 1.0000; Text <em>n</em> = 6: Wilcoxon <em>p</em> = 0.5000, paired <em>t</em> = 1.5811, <em>p</em> = 0.1747).</li>
-    <li><strong>Response Time on Correct Trials (Overall, <em>n</em> = 9):</strong> Paired differences were consistent with normality (Shapiro&ndash;Wilk <em>W</em> = 0.9517, <em>p</em> = 0.7087). Neither the paired <em>t</em>-test (<em>t</em> = 1.2438, <em>p</em> = 0.2488, <em>d<sub>z</sub></em> = 0.4146) nor Wilcoxon (<em>W</em> = 11.0, <em>p</em> = 0.2031) was significant. Subgroup tests were also non-significant (Code <em>n</em> = 3: <em>t</em> = 0.7354, <em>p</em> = 0.5386, Wilcoxon <em>p</em> = 0.7500; Text <em>n</em> = 6: <em>t</em> = 1.0236, <em>p</em> = 0.3530, Wilcoxon <em>p</em> = 0.3125). Including all trials regardless of correctness gave the same conclusion (Overall: <em>t</em> = 0.9998, <em>p</em> = 0.3467, Wilcoxon <em>p</em> = 0.2031).</li>
-    <li><strong>Track Moderation (Code vs. Text):</strong> Two-sided Mann&ndash;Whitney <em>U</em> tests on paired differences showed no significant difference between tracks for accuracy (<em>U</em> = 6.00, <em>p</em> = 0.3730) or response time (<em>U</em> = 6.00, <em>p</em> = 0.5476).</li>
+    <li>
+      <strong>Accuracy:</strong> We used the non-parametric <strong>Wilcoxon signed-rank test</strong> because accuracy
+      values were skewed and heavily tied (7 of 9 participants had the exact same accuracy in both layouts, failing the
+      Shapiro&ndash;Wilk normality check, <em>p</em> &lt; 0.001). There was no significant difference overall
+      (<em>W</em> = 0.0, <em>p</em> = 0.500), nor within the Text track (<em>n</em> = 6, <em>p</em> = 0.500) or Code
+      track (<em>n</em> = 3, both 100%, <em>p</em> = 1.000).
+    </li>
+    <li>
+      <strong>Response Time (correct tasks):</strong> The paired time differences were consistent with a normal
+      distribution (Shapiro&ndash;Wilk <em>W</em> = 0.952, <em>p</em> = 0.709), so we ran a <strong>paired
+      <em>t</em>-test</strong>. The difference was not statistically significant overall (<em>t</em> = 1.24,
+      <em>p</em> = 0.249), nor in the Text track (<em>n</em> = 6, <em>t</em> = 1.02, <em>p</em> = 0.353) or Code track
+      (<em>n</em> = 3, <em>t</em> = 0.74, <em>p</em> = 0.539). A non-parametric Wilcoxon check gave the same result
+      overall (<em>p</em> = 0.203).
+    </li>
   </ul>
   <p>
-    In plain English, all inferential <em>p</em>-values exceed 0.05, meaning the small observed differences between
-    layouts could easily arise by chance in a sample of 9 participants.
+    In plain English, all <em>p</em>-values are well above 0.05, so the small differences we observed in accuracy and
+    speed could easily be due to chance in a group of 9 people.
   </p>
 
   <h1>4. Discussion</h1>
 
   <h2>4.1 Compare Hypothesis to Results</h2>
   <p>
-    Neither <strong>H<sub>1,acc</sub></strong> nor <strong>H<sub>1,time</sub></strong> is supported: we fail to reject
-    both null hypotheses. Numerically, Text-track participants were slightly more accurate in <code>side_by_side</code>
-    (95.83% vs. 91.67%) while answering slightly faster in <code>unified</code> (2.71 s vs. 3.30 s), suggesting a
-    mild speed&ndash;accuracy tradeoff. Notably, all 6 errors occurred in the Text track and every one was a false alarm
-    (<code>expected_answer = yes</code>, <code>participant_answer = no</code>), with 5 of 6 occurring on tasks requesting
-    two simultaneous changes (<code>S03</code>, <code>S05</code>, <code>S11</code>, <code>S13</code>).
+    The results do not support either <strong>H<sub>1,acc</sub></strong> or <strong>H<sub>1,time</sub></strong>: we
+    cannot reject the null hypotheses for accuracy or speed. Looking at the raw averages, non-programmers in the Text
+    track were slightly more accurate with side-by-side diffs (95.83% vs. 91.67%) while answering slightly faster with
+    unified diffs (2.71 s vs. 3.30 s). Interestingly, all 6 mistakes happened in the Text track and every single one was
+    a false alarm (answering &ldquo;No&rdquo; when the edit was actually clean), mostly on scenarios asking for two
+    changes at once (<code>S03</code>, <code>S05</code>, <code>S11</code>, <code>S13</code>).
   </p>
 
   <h2>4.2 Limitations and Threats to Validity</h2>
   <ul>
-    <li><strong>Sample size &amp; statistical power (Conclusion validity):</strong> With <em>N</em> = 9 (3 Code, 6 Text), the study is below the recommended 20-participant target (10 per cohort) and underpowered to detect small or moderate effects.</li>
-    <li><strong>Ceiling effect (Construct validity):</strong> Accuracy clustered at 87.5%&ndash;100%, compressing differences between treatments. Longer, multi-hunk diffs would likely increase sensitivity.</li>
-    <li><strong>Self-selection across tracks (Internal validity):</strong> Track assignment followed participant preference (one CS participant with 1&ndash;3 years of experience chose Text), limiting direct Code-vs.-Text comparisons while leaving the within-subject layout comparison unconfounded.</li>
-    <li><strong>External validity:</strong> Convenience sampling yielded mainly 18&ndash;24 students running remotely in English, limiting generalization to broader populations or industrial code reviews.</li>
+    <li><strong>Small sample size:</strong> With 9 participants (3 Code, 6 Text) instead of the suggested 20 (10 per track), the study has low statistical power and can miss real but modest differences.</li>
+    <li><strong>Tasks were still fairly easy (ceiling effect):</strong> Even with 10-line scenarios, almost everyone scored 87.5%&ndash;100%, leaving little room to separate the two layouts. Longer edits across multiple sections would be a tougher test.</li>
+    <li><strong>Self-selected tracks:</strong> Participants chose their own track rather than being assigned by a coding test (one CS student with 1&ndash;3 years of experience picked the Text track), so Code vs. Text comparisons should be read cautiously.</li>
+    <li><strong>Participant pool:</strong> Most participants were 18&ndash;24 university students taking the test remotely in English, which limits how broadly the results apply to professional developers or older readers.</li>
   </ul>
 
   <h2>4.3 Conclusions</h2>
   <p>
-    Across 9 participants and 144 counterbalanced review trials, unified and side-by-side diffs achieved comparable
-    accuracy (94.44% vs. 97.22%) and speed (2.57 s vs. 3.05 s), with no statistically significant difference on either
-    metric. Recruiting a larger sample across both tracks and introducing multi-hunk scenarios remain key steps for
-    future iterations.
+    Across 9 participants and 144 counterbalanced tasks, unified and side-by-side diffs produced very similar accuracy
+    (94.44% vs. 97.22%) and response times (2.57 s vs. 3.05 s), with no statistically significant difference between
+    them. Repeating the experiment with at least 20&ndash;30 participants and longer, multi-part changes would give a
+    clearer test of whether one layout truly outperforms the other.
   </p>
 
   <h1>Appendix</h1>
 
   <h2>A. Materials &amp; GenAI Usage Disclosure</h2>
   <ul>
-    <li><strong>Reproduction Repository &amp; Live Tool:</strong> Source code, 16 paired scenarios (<code>scenarios.py</code>), consent text (<code>docs/index.html</code>), and analysis script (<code>analysis/analyze.py</code>) are published at <code>https://github.com/bonoem/diff-effectiveness-experiment</code> (live app: <code>https://bonoem.github.io/diff-effectiveness-experiment/</code>).</li>
-    <li><strong>Use of GenAI Tools:</strong> Generative AI (Antigravity / Gemini 4 Hydrogen) was used to assist in drafting the 16 paired Code/Text scenarios (<code>scenarios.py</code>), implementing the Flask and GitHub Pages web applications (<code>app.py</code>, <code>docs/</code>), writing automated unit tests (<code>tests/test_experiment.py</code>), building the Python analysis and plotting script (<code>analysis/analyze.py</code>), and formatting this report from the official template. All design decisions, scenario checks, statistical test choices (paired <em>t</em>-test, Wilcoxon signed-rank, Shapiro&ndash;Wilk, Mann&ndash;Whitney <em>U</em>), and interpretation of the real data remain my own responsibility.</li>
+    <li><strong>Code, Tasks &amp; Consent Form:</strong> All source files, the 16 paired scenarios (<code>scenarios.py</code>), consent text (<code>docs/index.html</code>), and analysis script (<code>analysis/analyze.py</code>) are available at <code>https://github.com/bonoem/diff-effectiveness-experiment</code> (live site: <code>https://bonoem.github.io/diff-effectiveness-experiment/</code>).</li>
+    <li><strong>Use of GenAI Tools:</strong> Generative AI (Antigravity / Gemini 4 Hydrogen) was used to help create the 16 paired Code/Text scenarios, build the web app and automated unit tests, write the Python analysis and plotting script, and format this report from the course template. I reviewed and verified the scenarios, statistical choices (Wilcoxon signed-rank test, paired <em>t</em>-test, and Shapiro&ndash;Wilk check), and all interpretations of the collected data.</li>
   </ul>
 
-  <h2>B. Reproduction Package &amp; Participant Summary</h2>
+  <h2>B. Raw Data Summary &amp; Reproduction</h2>
   <p>
-    The complete anonymized trial dataset (<em>N</em> = 9 non-pilot participants, 144 rows) is stored in
-    <code>analysis/clean_trials.csv</code> in the repository and can be reproduced with
-    <code>python3 analysis/analyze.py --input analysis/clean_trials.csv --outdir analysis/output</code>.
+    The full anonymized dataset (9 non-pilot participants, 144 rows) is stored in <code>analysis/clean_trials.csv</code>
+    in the GitHub repository and can be re-run with <code>python3 analysis/analyze.py --input analysis/clean_trials.csv</code>.
   </p>
 
   <table>
