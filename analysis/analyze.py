@@ -256,12 +256,14 @@ def make_plots(
     rt_wide["diff_rt"] = rt_wide["side_by_side"] - rt_wide["unified"]
 
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.2))
-    sns.histplot(data=acc_wide, x="diff_acc", hue="track_label", kde=True, ax=axes[0])
+    acc_has_var = acc_wide.groupby("track_label")["diff_acc"].nunique().min() > 1 and len(acc_wide) >= 4
+    rt_has_var = rt_wide.groupby("track_label")["diff_rt"].nunique().min() > 1 and len(rt_wide) >= 4
+    sns.histplot(data=acc_wide, x="diff_acc", hue="track_label", kde=acc_has_var, ax=axes[0])
     axes[0].axvline(0, color="#dc2626", linestyle="--", linewidth=1.2)
     axes[0].set_title("Paired Accuracy Diff (Side-by-side − Unified)")
     axes[0].set_xlabel("Accuracy Difference (percentage points)")
 
-    sns.histplot(data=rt_wide, x="diff_rt", hue="track_label", kde=True, ax=axes[1])
+    sns.histplot(data=rt_wide, x="diff_rt", hue="track_label", kde=rt_has_var, ax=axes[1])
     axes[1].axvline(0, color="#dc2626", linestyle="--", linewidth=1.2)
     axes[1].set_title("Paired RT Diff (Side-by-side − Unified)")
     axes[1].set_xlabel("Median Time Difference (s)")
